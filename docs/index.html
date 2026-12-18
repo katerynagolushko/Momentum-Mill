@@ -13,8 +13,7 @@
   <meta property="og:image" content="https://momentummill.com/GTMSprint/videos/hero-v4-16x9.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M8 24V8h3.2l4.8 10.2L20.8 8H24v16h-2.7V13.2L17.2 24h-2.4l-4.1-10.8V24H8z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="GTMSprint/videos/hero-v4-16x9.jpg" media="(min-width: 801px)">
-  <link rel="preload" as="image" href="GTMSprint/videos/hero-v4-9x16.jpg" media="(max-width: 800px)">
+  <link rel="preload" as="image" href="GTMSprint/videos/hero-v4-16x9.jpg">
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -30,9 +29,13 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-label="Momentum Mill">
+    <section class="open" id="top">
+      <h1>Get your GTM figured out.</h1>
+      <a class="btn" href="mailto:kateryna@momentummill.com">Get in touch</a>
+    </section>
+    <figure class="film">
       <video
-        class="hero__media is-wide"
+        class="film__media"
         autoplay
         muted
         loop
@@ -40,38 +43,16 @@
         preload="none"
         poster="GTMSprint/videos/hero-v4-16x9.jpg"
         data-src="GTMSprint/videos/hero-v4-16x9.mp4"
-        aria-hidden="true"
+        aria-label="A Momentum Mill room in London"
       ></video>
-      <video
-        class="hero__media is-tall"
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster="GTMSprint/videos/hero-v4-9x16.jpg"
-        data-src="GTMSprint/videos/hero-v4-9x16.mp4"
-        aria-hidden="true"
-      ></video>
-      <div class="hero__shade" aria-hidden="true"></div>
-      <div class="hero__copy">
-        <h1>Get your GTM figured out.</h1>
-        <p class="hero__lede">Momentum Mill helps early-stage founders in London figure out their go-to-market, through sprints and founder rooms.</p>
-        <div class="hero__actions">
-          <a class="btn" href="mailto:kateryna@momentummill.com">Get in touch</a>
-        </div>
-        <button class="watch" type="button" data-watch>
-          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.2 1.2v9.6L10.6 6 2.2 1.2z" fill="currentColor"/></svg>
-          Watch the recap
-        </button>
-      </div>
-    </section>
+    </figure>
 
     <section class="sprint" id="sprint" aria-labelledby="sprint-title">
       <div class="sprint__head">
         <h2 id="sprint-title">GTM Sprint</h2>
         <a href="https://gtmsprint.uk/">gtmsprint.uk</a>
       </div>
-      <p class="lede">One week of that work, last November. 30 startups, 45 experiments, £150k of pipeline.</p>
+      <p class="lede">30 startups. 45 experiments. £150k pipeline.</p>
 
       <figure class="recap">
         <video
@@ -106,7 +87,6 @@
 
     <section class="events" id="events" aria-labelledby="events-title">
       <h2 id="events-title">Events</h2>
-      <p class="lede">Founder rooms in London, for the same job.</p>
 
       <figure class="shot">
         <img src="events/bpf-1.jpg" width="2000" height="1501" alt="Founders crowded in a room at Build. Pitch. Fund. 1, under a screen reading Build. Pitch. Fund.">
@@ -156,49 +136,17 @@
   <script>
     (function () {
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var mobileQuery = window.matchMedia("(max-width: 800px)");
-
-      function loadHero() {
-        var wide = document.querySelector(".hero__media.is-wide");
-        var tall = document.querySelector(".hero__media.is-tall");
-        var video = mobileQuery.matches ? tall : wide;
-        var other = video === tall ? wide : tall;
-        if (other) {
-          other.removeAttribute("src");
-          if (typeof other.pause === "function") other.pause();
-        }
-        if (!video) return;
-        if (reduce) {
-          video.removeAttribute("autoplay");
-          if (typeof video.pause === "function") video.pause();
-          return;
-        }
-        var src = video.getAttribute("data-src");
-        if (src && video.getAttribute("src") !== src) {
-          video.setAttribute("preload", "auto");
-          video.src = src;
-        }
-        video.muted = true;
-        video.defaultMuted = true;
-        var play = video.play();
-        if (play && typeof play.catch === "function") play.catch(function () {});
+      var video = document.querySelector(".film__media");
+      if (!video || reduce) return;
+      var src = video.getAttribute("data-src");
+      if (src) {
+        video.setAttribute("preload", "auto");
+        video.src = src;
       }
-
-      loadHero();
-      if (typeof mobileQuery.addEventListener === "function") {
-        mobileQuery.addEventListener("change", loadHero);
-      }
-
-      var watch = document.querySelector("[data-watch]");
-      var recap = document.getElementById("recap");
-      if (watch && recap) {
-        watch.addEventListener("click", function () {
-          recap.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-          recap.muted = false;
-          var play = recap.play();
-          if (play && typeof play.catch === "function") play.catch(function () {});
-        });
-      }
+      video.muted = true;
+      video.defaultMuted = true;
+      var play = video.play();
+      if (play && typeof play.catch === "function") play.catch(function () {});
     })();
   </script>
 </body>

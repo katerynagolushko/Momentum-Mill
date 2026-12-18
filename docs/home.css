@@ -183,72 +183,32 @@ p {
   text-decoration-thickness: 1px;
 }
 
-.hero {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 100svh;
-  overflow: hidden;
-  background: #000;
-  color: #fff;
+.open {
+  padding: calc(var(--nav) + clamp(3.5rem, 12vh, 7.5rem)) var(--gutter) clamp(1.75rem, 4vh, 2.75rem);
 }
 
-.hero__media,
-.hero__shade {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.hero__media {
-  object-fit: cover;
-  object-position: center center;
-}
-
-.hero__media.is-tall {
-  display: none;
-}
-
-.hero__shade {
-  background: linear-gradient(
-    to top,
-    #000 0%,
-    #000 26%,
-    rgba(0, 0, 0, 0.62) 48%,
-    rgba(0, 0, 0, 0.12) 74%,
-    rgba(0, 0, 0, 0.28) 100%
-  );
-}
-
-.hero__copy {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: calc(var(--nav) + 1.5rem) var(--gutter) clamp(1.35rem, 3vw, 2.4rem);
-}
-
-.hero h1 {
+.open h1 {
   margin: 0;
-  max-width: 12em;
-  font-size: clamp(2.35rem, 4.6vw, 4.15rem);
+  max-width: 11em;
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
   line-height: 1.02;
 }
 
-.hero__lede {
-  max-width: 36rem;
-  margin: 1rem 0 0;
-  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
-  font-weight: 400;
-  line-height: 1.45;
+.open .btn {
+  margin-top: 1.6rem;
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem 1.35rem;
-  margin-top: 1.45rem;
+.film {
+  margin: 0 var(--gutter);
+}
+
+.film__media {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
 }
 
 .btn {
@@ -282,31 +242,6 @@ p {
 
 .link:hover {
   text-decoration-thickness: 2px;
-}
-
-.watch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0.95rem 0 0;
-  padding: 0.35rem 0;
-  border: 0;
-  background: none;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-}
-
-.watch svg {
-  display: block;
-  flex: 0 0 auto;
-}
-
-.watch:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
 }
 
 .sprint,
@@ -523,23 +458,8 @@ p {
 }
 
 @media (max-width: 800px) {
-  .hero__media.is-wide {
-    display: none;
-  }
-
-  .hero__media.is-tall {
-    display: block;
-  }
-
-  .hero__shade {
-    background: linear-gradient(
-      to top,
-      #000 0%,
-      #000 48%,
-      rgba(0, 0, 0, 0.72) 64%,
-      rgba(0, 0, 0, 0.18) 84%,
-      rgba(0, 0, 0, 0.35) 100%
-    );
+  .film__media {
+    max-height: none;
   }
 }
 
@@ -572,7 +492,6 @@ p {
 
   .btn,
   .link,
-  .watch,
   .nav__links a {
     transition: none;
   }
