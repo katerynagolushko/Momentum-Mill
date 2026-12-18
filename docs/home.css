@@ -1,27 +1,11 @@
 /* Momentum Mill homepage. Satoshi (Fontshare) with Inter as the local fallback. */
 
 @font-face {
-  font-family: "Satoshi";
+  font-family: "Hanken Grotesk";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 800;
   font-display: swap;
-  src: url("fonts/satoshi-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Satoshi";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/satoshi-500.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Satoshi";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/satoshi-700.woff2") format("woff2");
+  src: url("fonts/hanken-800.woff2") format("woff2");
 }
 
 @font-face {
@@ -49,11 +33,12 @@
 }
 
 :root {
-  --bg: #000;
-  --fg: #fff;
-  --quiet: rgba(255, 255, 255, 0.78);
-  --line: rgba(255, 255, 255, 0.16);
-  --font: "Satoshi", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bg: #fff;
+  --fg: #161616;
+  --quiet: #3f3f3f;
+  --line: rgba(22, 22, 22, 0.14);
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Hanken Grotesk", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --gutter: clamp(1.15rem, 4vw, 3.25rem);
   --nav: 3.6rem;
   --measure: 38rem;
@@ -67,7 +52,7 @@
 
 html {
   background: var(--bg);
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -102,8 +87,9 @@ button,
 h1,
 h2 {
   text-wrap: balance;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 p {
@@ -111,12 +97,12 @@ p {
 }
 
 ::selection {
-  background: #fff;
-  color: #000;
+  background: #161616;
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #161616;
   outline-offset: 3px;
 }
 
@@ -149,12 +135,12 @@ p {
   gap: 1rem;
   height: var(--nav);
   padding: 0 var(--gutter);
-  background: #000;
+  background: #fff;
   border-bottom: 1px solid var(--line);
 }
 
 .brand {
-  color: #fff;
+  color: var(--fg);
   font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -172,7 +158,7 @@ p {
 }
 
 .nav__links a {
-  color: #fff;
+  color: var(--fg);
   text-decoration: none;
   padding: 0.7rem 0;
 }
@@ -184,31 +170,29 @@ p {
 }
 
 .open {
-  padding: calc(var(--nav) + clamp(3.5rem, 12vh, 7.5rem)) var(--gutter) clamp(1.75rem, 4vh, 2.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+  padding: calc(var(--nav) + clamp(2.75rem, 9vh, 6rem)) var(--gutter) clamp(2rem, 5vh, 3.5rem);
 }
 
 .open h1 {
   margin: 0;
-  max-width: 11em;
-  font-size: clamp(2.5rem, 5vw, 4.4rem);
-  line-height: 1.02;
+  max-width: 9em;
+  font-size: clamp(2.7rem, 5.2vw, 4.6rem);
+  line-height: 0.96;
 }
 
 .open .btn {
-  margin-top: 1.6rem;
+  margin-top: 1.75rem;
 }
 
-.film {
-  margin: 0 var(--gutter);
-}
-
-.film__media {
+.open img {
   width: 100%;
-  height: auto;
-  max-height: 68vh;
-  aspect-ratio: 16 / 9;
+  height: min(62vh, 560px);
   object-fit: cover;
-  background: #000;
+  object-position: center 42%;
 }
 
 .btn {
@@ -217,9 +201,9 @@ p {
   justify-content: center;
   min-height: 2.85rem;
   padding: 0.7rem 1.05rem;
-  background: #fff;
-  color: #000;
-  border: 1px solid #fff;
+  background: var(--fg);
+  color: #fff;
+  border: 1px solid var(--fg);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -229,8 +213,8 @@ p {
 }
 
 .btn:hover {
-  background: #000;
-  color: #fff;
+  background: #fff;
+  color: var(--fg);
 }
 
 .link {
@@ -343,7 +327,7 @@ p {
 }
 
 .who a {
-  color: #fff;
+  color: var(--fg);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -402,7 +386,7 @@ p {
 }
 
 .names .is-label {
-  color: #fff;
+  color: var(--fg);
 }
 
 .founder__grid {
@@ -458,8 +442,14 @@ p {
 }
 
 @media (max-width: 800px) {
-  .film__media {
-    max-height: none;
+  .open {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .open img {
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 }
 

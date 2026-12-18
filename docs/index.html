@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Momentum Mill</title>
   <meta name="description" content="Momentum Mill helps early-stage founders in London figure out their go-to-market, through sprints and founder rooms.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Momentum Mill">
   <meta property="og:description" content="Momentum Mill helps early-stage founders in London figure out their go-to-market, through sprints and founder rooms.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://momentummill.com/">
-  <meta property="og:image" content="https://momentummill.com/GTMSprint/videos/hero-v4-16x9.jpg">
+  <meta property="og:image" content="https://momentummill.com/events/bpf-1.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M8 24V8h3.2l4.8 10.2L20.8 8H24v16h-2.7V13.2L17.2 24h-2.4l-4.1-10.8V24H8z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="GTMSprint/videos/hero-v4-16x9.jpg">
+  <link rel="preload" as="image" href="events/bpf-1.jpg">
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -30,22 +30,12 @@
 
   <main id="main">
     <section class="open" id="top">
-      <h1>Get your GTM figured out.</h1>
-      <a class="btn" href="mailto:kateryna@momentummill.com">Get in touch</a>
+      <div>
+        <h1>Get your GTM figured out.</h1>
+        <a class="btn" href="mailto:kateryna@momentummill.com">Get in touch</a>
+      </div>
+      <img src="events/bpf-1.jpg" width="2000" height="1501" alt="Founders in a Momentum Mill room in London, under a screen reading Build. Pitch. Fund.">
     </section>
-    <figure class="film">
-      <video
-        class="film__media"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster="GTMSprint/videos/hero-v4-16x9.jpg"
-        data-src="GTMSprint/videos/hero-v4-16x9.mp4"
-        aria-label="A Momentum Mill room in London"
-      ></video>
-    </figure>
 
     <section class="sprint" id="sprint" aria-labelledby="sprint-title">
       <div class="sprint__head">
@@ -133,21 +123,5 @@
     </nav>
   </footer>
 
-  <script>
-    (function () {
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var video = document.querySelector(".film__media");
-      if (!video || reduce) return;
-      var src = video.getAttribute("data-src");
-      if (src) {
-        video.setAttribute("preload", "auto");
-        video.src = src;
-      }
-      video.muted = true;
-      video.defaultMuted = true;
-      var play = video.play();
-      if (play && typeof play.catch === "function") play.catch(function () {});
-    })();
-  </script>
 </body>
 </html>
