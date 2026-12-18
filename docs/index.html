@@ -1,585 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-  ============================================================
-  MOMENTUM MILL : homepage
-  ------------------------------------------------------------
-  Flow: hero -> how it works (loop diagram) -> what is an experiment
-  (2 hypothesis cards) -> events (3 tiles + Luma calendar)
-  -> GTM Sprint in development (interest form) -> about
-  -> contact -> hangby.me -> footer.
-  Design system: Anton display caps, Inter body, cream, navy.
-  No gold, no gradients.
-
-  EVENT PHOTOS: drop files into docs/events/ named
-  bpf-1.jpg, bpf-2.jpg, battle.jpg. They show automatically.
-  Without a photo the tile shows the event name in big type.
-
-  LINKS TO SET: search for "LUMA_CALENDAR" and "BPF_2".
-  ============================================================
--->
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Momentum Mill | Get your GTM figured out</title>
-<meta name="description" content="Momentum Mill is where post-MVP founders figure out their go-to-market through rapid experimentation. Design the experiment, run it for 1 to 4 weeks, learn, iterate. GTM Sprint for up to 50 founders in London.">
-<meta property="og:title" content="Momentum Mill | Get your GTM figured out">
-<meta property="og:description" content="Enough with building. Start finally selling. GTM experiments for post-MVP founders, IRL in London.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://momentummill.com/">
-<style>
-  @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-400.woff2) format('woff2')}
-  @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
-  @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}
-  @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}
-  @font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}
-  @font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff2) format('woff2')}
-  @font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/hanken-800.woff2) format('woff2')}
-  :root{
-    --ivory:#F6F1E4;
-    --ink:#0F1B2D;
-    --navy:#0F1B2D;
-    --body-soft:rgba(15,27,45,.62);
-    --line:rgba(15,27,45,.16);
-    --line-dark:rgba(246,241,228,.16);
-    --display:'Anton',impact,sans-serif;
-    --body:'Inter',system-ui,sans-serif;
-    --maxw:1160px;
-    --ease:cubic-bezier(.2,.7,.2,1);
-    --z-nav:100;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--body);background:var(--ivory);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;position:relative;z-index:1}
-  a{color:inherit}
-  img{max-width:100%}
-  ::selection{background:var(--ink);color:var(--ivory)}
-  :focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:4px}
-
-  .kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--body-soft)}
-
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--ivory);font-weight:700;font-size:15px;padding:13px 26px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);white-space:nowrap;cursor:pointer;font-family:var(--body);transition:transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
-  .btn:hover{background:#1B2B45;border-color:#1B2B45;transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(15,27,45,.55)}
-  .btn .arr{transition:transform .3s var(--ease)}
-  .btn:hover .arr{transform:translateX(4px)}
-  .btn.ghost{background:transparent;border-color:rgba(15,27,45,.5);color:var(--ink)}
-  .btn.ghost:hover{background:var(--ivory);border-color:var(--ink);box-shadow:0 14px 30px -18px rgba(15,27,45,.4)}
-  .btn.sm{font-size:14px;padding:10px 20px}
-  .btn.light{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
-  .btn.light:hover{background:#FFFCF2;border-color:#FFFCF2}
-  .link-arrow{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;color:var(--ink);font-size:15px;transition:color .25s var(--ease)}
-  .link-arrow .arr{transition:transform .3s var(--ease)}
-  .link-arrow:hover{color:var(--body-soft)}
-  .link-arrow:hover .arr{transform:translateX(4px)}
-
-  /* ANNOUNCE */
-  .announce{display:flex;align-items:center;justify-content:center;min-height:34px;padding:7px 16px;background:var(--ink);color:var(--ivory);font-weight:600;font-size:13.5px;line-height:1.2;letter-spacing:-.01em;text-decoration:none;text-align:center;white-space:nowrap}
-  .announce:hover{text-decoration:underline;text-underline-offset:3px}
-  .announce:focus-visible{outline-color:var(--ivory)}
-  .announce__short{display:none}
-  @media(max-width:459px){
-    .announce__long{display:none}
-    .announce__short{display:inline}
-  }
-
-  /* NAV */
-  .nav{position:sticky;top:0;z-index:var(--z-nav);background:rgba(246,241,228,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid transparent;transition:background .35s var(--ease),border-color .35s var(--ease)}
-  .nav.scrolled{border-bottom-color:var(--line)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .brand{font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none;line-height:1;color:var(--ink);white-space:nowrap;transition:color .35s var(--ease)}
-  .nav-links{display:flex;align-items:center;gap:28px}
-  .nav-links a{font-weight:600;font-size:14.5px;text-decoration:none;color:var(--ink);transition:color .25s var(--ease)}
-  .nav-links a:hover{color:var(--body-soft)}
-  .nav-cta{display:flex;align-items:center;gap:14px}
-  .nav.on-dark{background:rgba(15,27,45,.85);border-bottom-color:var(--line-dark)}
-  .nav.on-dark .brand,.nav.on-dark .nav-links a{color:var(--ivory)}
-  .nav.on-dark .nav-links a:hover{color:rgba(246,241,228,.7)}
-  .nav.on-dark .nav-toggle{color:var(--ivory)}
-  .nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:none;background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .nav-toggle .bars{position:relative;display:block;width:20px;height:14px}
-  .nav-toggle .bars span{position:absolute;left:0;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease),opacity .15s var(--ease),top .3s var(--ease)}
-  .nav-toggle .bars span:nth-child(1){top:0}
-  .nav-toggle .bars span:nth-child(2){top:6px}
-  .nav-toggle .bars span:nth-child(3){top:12px}
-  .nav.open .nav-toggle .bars span:nth-child(1){top:6px;transform:rotate(45deg)}
-  .nav.open .nav-toggle .bars span:nth-child(2){opacity:0}
-  .nav.open .nav-toggle .bars span:nth-child(3){top:6px;transform:rotate(-45deg)}
-  .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);border-top:1px solid var(--line);box-shadow:0 22px 44px -26px rgba(15,27,45,.45);padding:6px 0 12px}
-  .nav.open .nav-menu{display:block}
-  .nav-menu a{display:block;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;padding:14px 32px}
-  .nav-menu a:hover{color:var(--body-soft);background:rgba(15,27,45,.04)}
-  @media(max-width:860px){
-    .nav-links{display:none}
-    .nav-toggle{display:inline-flex}
-    .nav .wrap{padding:0 20px}
-    .nav-menu a{padding-left:20px;padding-right:20px}
-  }
-  @media(max-width:460px){
-    .brand{font-size:16px}
-    .nav-cta{gap:10px}
-    .nav .btn.sm{font-size:13px;padding:8px 15px}
-  }
-
-  .poster{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.92;color:var(--ink)}
-
-  /* HERO */
-  .hero{padding:clamp(56px,8vw,110px) 0 clamp(40px,5vw,64px)}
-  .hero h1{font-size:clamp(64px,13vw,176px);margin:0 0 clamp(22px,3vw,34px)}
-  .hero h1 span{display:block}
-  .hero h1 .hl{color:transparent;-webkit-text-stroke:2px var(--ink)}
-  @media(max-width:720px){.hero h1 .hl{-webkit-text-stroke:1.5px var(--ink)}}
-  .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,4vw,48px);flex-wrap:wrap}
-  .hero .lede{font-size:clamp(19px,2vw,26px);max-width:30ch;font-weight:600;line-height:1.3;color:var(--ink)}
-  .hero .lede span{color:var(--body-soft);font-weight:500}
-  .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-
-  /* STAT STRIP */
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-  .stat{padding:clamp(22px,3vw,34px) 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-  .stat + .stat{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
-  .stat .n{font-family:var(--display);font-size:clamp(40px,4.6vw,64px);line-height:1;color:var(--ink);white-space:nowrap}
-  .stat .l{font-weight:700;font-size:clamp(14px,1.3vw,17px);color:var(--body-soft);max-width:16ch;line-height:1.25}
-  @media(max-width:720px){
-    .strip .wrap{grid-template-columns:1fr}
-    .stat + .stat{border-left:0;border-top:1px solid var(--line);padding-left:0}
-    .stat{padding:18px 0}
-  }
-
-  /* SECTIONS */
-  section{padding:clamp(64px,9vw,110px) 0}
-  #experiment,#events,#hangby{border-top:1px solid var(--line)}
-  .head{max-width:780px;margin-bottom:clamp(28px,4vw,44px)}
-  .head h2{font-size:clamp(38px,6vw,68px);margin:12px 0 12px}
-  .head p{font-size:clamp(16px,1.5vw,19px);color:var(--body-soft);font-weight:500;max-width:52ch}
-
-  /* HOW IT WORKS: loop diagram + 6 steps */
-  .how-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center}
-  .how-grid .head{margin-bottom:0}
-  .how-fig{display:flex;justify-content:center}
-  .how-fig .loop{width:100%;max-width:700px;height:auto;display:block;overflow:visible}
-  @media(max-width:860px){.how-grid{grid-template-columns:1fr}.how-fig .loop{max-width:440px}}
-
-  /* HYPOTHESIS CARDS */
-  .hb-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.8vw,32px);align-items:start}
-  .hb-card{position:relative;background:#FFFCF2;border:1px solid rgba(15,27,45,.35);border-radius:14px;padding:clamp(20px,2.4vw,28px) clamp(20px,2.4vw,28px) clamp(16px,2vw,22px);box-shadow:0 24px 50px -38px rgba(15,27,45,.45)}
-  .hb-card.r1{transform:rotate(-.4deg)}
-  .hb-card.win{border:2px solid var(--ink);box-shadow:0 26px 55px -30px rgba(15,27,45,.6);transform:rotate(.3deg)}
-  .hb-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-  .hb-path{font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-  .hb-num{font-size:12px;color:var(--body-soft);font-weight:500;white-space:nowrap}
-  .hb-hyp{font-size:clamp(16px,1.4vw,18px);font-weight:500;line-height:1.55;margin-bottom:14px}
-  .hb-hyp b{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-  .hops{display:flex;align-items:center;margin-bottom:5px}
-  .hopdot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:transparent;flex:0 0 auto;position:relative}
-  .hopdot.done{background:var(--ink)}
-  .hopdot.dead{border-color:#B03A2E}
-  .hopdot.dead::after{content:'×';position:absolute;top:-9px;left:1px;color:#B03A2E;font-weight:800;font-size:14px;line-height:1}
-  .hopseg{height:2px;background:var(--ink);flex:1}
-  .hopseg.off{opacity:.15}
-  .hopseg.on{height:3px}
-  .hoplabels{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--body-soft);margin-top:6px;text-transform:uppercase}
-  .stamp{position:absolute;top:-13px;right:16px;font-family:var(--display);font-weight:400;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border:2px solid;border-radius:8px;background:var(--ivory);box-shadow:0 10px 22px -14px rgba(15,27,45,.5)}
-  .stamp.kill{color:#B03A2E;border-color:#B03A2E;transform:rotate(3deg)}
-  .stamp.pour{color:var(--ivory);border-color:var(--ink);background:var(--ink);transform:rotate(-3deg);font-size:15px}
-  .hb-note{font-size:14.5px;line-height:1.5;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
-  .hb-note .red{color:#B03A2E;font-weight:700}
-  .hb-foot{margin-top:clamp(18px,2.5vw,28px)}
-  .hb-count{font-size:13px;color:var(--body-soft);font-weight:500}
-  @media(max-width:820px){.hb-grid{grid-template-columns:1fr}}
-
-  /* EVENTS */
-  .ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,32px)}
-  .ev{display:block;text-decoration:none;color:inherit}
-  .ev-media{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--navy);display:flex;align-items:flex-end;padding:clamp(18px,2vw,26px)}
-  .ev-media .ev-big{position:relative;z-index:1;font-family:var(--display);font-size:clamp(40px,4.2vw,60px);line-height:.95;color:var(--ivory);letter-spacing:.005em;text-transform:uppercase}
-  .ev-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:block;transition:transform .6s var(--ease)}
-  .ev:hover .ev-media img{transform:scale(1.03)}
-  .ev-cap{padding:16px 4px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .ev-cap h3{font-weight:700;font-size:clamp(17px,1.6vw,20px);line-height:1.2}
-  .ev-cap .ev-tag{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--body-soft);white-space:nowrap}
-  @media(max-width:860px){.ev-grid{grid-template-columns:1fr}.ev-media{aspect-ratio:16/10}}
-  .ev-next{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--line)}
-  .ev-next-lbl{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3vw,40px);line-height:1}
-
-  .partners{margin-top:clamp(48px,6vw,72px)}
-  .partners .kicker{display:block;margin-bottom:clamp(18px,2.5vw,26px)}
-  .logo-row{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,48px);flex-wrap:wrap}
-  .logo{color:var(--ink);opacity:.9;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
-  .logo.hacker{font-weight:800;font-size:15px;letter-spacing:.04em}
-  .logo.lcc{font-weight:700;font-size:14.5px}
-  .logo.lcc svg{display:block}
-  .logo.press{font-weight:600;font-size:15px}
-  .logo.press .pbadge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid var(--ink);font-weight:700;font-size:14px;line-height:1}
-  .logo.encode{flex-direction:column;gap:3px;line-height:1}
-  .logo.encode .enc{font-weight:800;font-size:16px;letter-spacing:.02em;text-transform:lowercase}
-  .logo.encode .dots{display:flex;gap:4px;align-items:center;justify-content:center}
-  .logo.encode .dots i{width:3px;height:3px;border-radius:50%;background:var(--ink);display:block}
-  .logo.encode .club{font-weight:600;font-size:8.5px;letter-spacing:.42em;text-transform:uppercase}
-  .logo.ft{font-weight:600;font-size:16px;letter-spacing:-.01em}
-  @media(max-width:720px){.logo-row{justify-content:flex-start;row-gap:24px}}
-
-  /* GTM SPRINT: navy band with form */
-  #sprint{background:var(--navy);color:var(--ivory)}
-  #sprint .kicker{color:rgba(246,241,228,.6)}
-  .sprint-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,64px);align-items:center}
-  .sprint-copy h2{font-size:clamp(48px,8vw,108px);color:var(--ivory);margin:12px 0 18px}
-  .sprint-copy p{font-size:clamp(18px,1.9vw,24px);font-weight:600;line-height:1.3;color:rgba(246,241,228,.8);max-width:26ch}
-  .sprint-copy p strong{color:var(--ivory)}
-  .sprint-cta{margin-top:clamp(24px,3vw,36px)}
-  .sprint-cta .btn{font-size:17px;padding:16px 30px}
-  .sprint-fig img{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
-  @media(max-width:820px){.sprint-grid{grid-template-columns:1fr}}
-
-  /* ABOUT */
-  #about{background:var(--ivory);color:var(--ink)}
-  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
-  .about-copy p{color:var(--body-soft);font-size:clamp(16px,1.5vw,18px);margin-bottom:18px;max-width:50ch;line-height:1.65}
-  .about-copy p strong{color:var(--ink)}
-  .about-copy .link-arrow{margin-top:6px}
-  .about-mark{display:flex;justify-content:center;align-items:center}
-  .photo-frame{position:relative;width:min(310px,78%);aspect-ratio:1}
-  .photo-clip{position:relative;z-index:2;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--ink)}
-  .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-  .photo-frame::before{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px solid rgba(15,27,45,.35);z-index:1}
-  .photo-frame .orbit-dot{position:absolute;z-index:3;top:-14px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
-  .photo-frame .orbit-ring{position:absolute;z-index:1;left:-58px;bottom:-20px;width:56px;height:56px;border-radius:50%;border:1px solid rgba(15,27,45,.35)}
-  @media(max-width:820px){
-    .about-grid{grid-template-columns:1fr;gap:40px}
-    .about-mark{order:-1}
-    .photo-frame{width:min(250px,70%)}
-    .photo-frame::before{inset:-24px}
-  }
-
-  /* CONTACT */
-  #contact{background:var(--ivory);text-align:center;border-top:1px solid var(--line)}
-  #contact .inner{max-width:720px;margin:0 auto}
-  #contact h2{font-size:clamp(56px,9vw,120px);margin:0 0 26px}
-
-  /* HANGBY */
-  #hangby{padding:clamp(56px,8vw,96px) 0}
-  .hb-tease{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,56px);flex-wrap:wrap}
-  .hb-tease h2{font-family:'Hanken Grotesk',var(--body);font-weight:800;font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.025em;color:var(--ink);margin:0 0 18px;max-width:11ch}
-  .hb-tease h2 em{font-style:normal;color:#F26A3B}
-  .hb-tease p{font-size:clamp(17px,1.7vw,22px);color:var(--body-soft);font-weight:600;line-height:1.3}
-  .hb-right{flex:0 1 340px;width:min(340px,100%);display:flex;flex-direction:column;align-items:flex-end;gap:16px;align-self:flex-end;padding-bottom:6px}
-  .hb-map{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 50px -38px rgba(15,27,45,.45);display:block}
-  @media(max-width:760px){
-    .hb-right{flex-basis:100%;width:100%;max-width:440px;align-self:stretch}
-  }
-  .btn.hb-btn{background:#F26A3B;border-color:#F26A3B;color:#fff;font-family:'Hanken Grotesk',var(--body);font-weight:800;font-size:clamp(20px,1.8vw,26px);padding:22px 44px;gap:14px}
-  .btn.hb-btn:hover{background:#E05A2C;border-color:#E05A2C}
-
-  /* FOOTER */
-  footer{background:var(--navy);color:var(--ivory);padding:clamp(40px,6vw,56px) 0;text-align:center}
-  footer .fm{font-weight:800;font-size:20px}
-  footer .tag{color:rgba(246,241,228,.72);font-weight:500;margin:6px 0 18px;font-size:14.5px}
-  footer .meta{font-size:13px;color:rgba(246,241,228,.55)}
-  footer a{color:var(--ivory);text-decoration:none;font-weight:600}
-  footer a:hover{text-decoration:underline}
-
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Momentum Mill</title>
+  <meta name="description" content="Momentum Mill helps early-stage founders in London figure out their go-to-market, through sprints and founder rooms.">
+  <meta name="theme-color" content="#f6f1e4">
+  <meta property="og:title" content="Momentum Mill">
+  <meta property="og:description" content="Momentum Mill helps early-stage founders in London figure out their go-to-market, through sprints and founder rooms.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://momentummill.com/">
+  <meta property="og:image" content="https://momentummill.com/events/bpf-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M8 24V8h3.2l4.8 10.2L20.8 8H24v16h-2.7V13.2L17.2 24h-2.4l-4.1-10.8V24H8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="events/bpf-1.jpg">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<a class="announce" href="https://gtmsprint.uk"><span class="announce__long">GTM Sprint · 8–15 Nov · London. Applications open →</span><span class="announce__short">GTM Sprint · Applications open →</span></a>
-
-<nav class="nav" id="nav" aria-label="Primary">
-  <div class="wrap nav-inner">
-    <a href="#top" class="brand">Momentum Mill</a>
-    <div class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#experiment">The experiment</a>
-      <a href="#events">Events</a>
+  <header class="nav">
+    <a class="brand" href="#top">Momentum Mill</a>
+    <nav class="nav__links" aria-label="Primary">
       <a href="#sprint">GTM Sprint</a>
-      <a href="#about">About</a>
-    </div>
-    <div class="nav-cta">
-      <a class="btn sm" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0a6Vjh3h2CJIhrpi1s6qVCCzSIaTgQA3lZuu_OhwYsP-VyivrVzoLmOvxxVpErXM3D3mwIiYsA" target="_blank" rel="noopener noreferrer">Book a call</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav-menu" id="navMenu">
-    <a href="#how">How it works</a>
-    <a href="#experiment">The experiment</a>
-    <a href="#events">Events</a>
-    <a href="#sprint">GTM Sprint</a>
-    <a href="#about">About</a>
-  </div>
-</nav>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<!-- HERO -->
-<header class="hero" id="top">
-  <div class="wrap">
-    <h1 class="poster"><span>Get your</span><span class="hl">GTM</span><span>figured out</span></h1>
-    <div class="hero-foot">
-      <p class="lede">Growth experiments for post-MVP founders. <span>Enough with building. Start finally selling.</span></p>
-      <div class="hero-cta">
-        <a href="#how" class="btn ghost">How it works <span class="arr">&rarr;</span></a>
-        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0a6Vjh3h2CJIhrpi1s6qVCCzSIaTgQA3lZuu_OhwYsP-VyivrVzoLmOvxxVpErXM3D3mwIiYsA" target="_blank" rel="noopener noreferrer" class="btn">Book a call <span class="arr">&rarr;</span></a>
+  <main id="main">
+    <section class="open" id="top">
+      <div>
+        <h1>Get your GTM figured out.</h1>
+        <a class="btn" href="mailto:kateryna@momentummill.com">Get in touch</a>
       </div>
-    </div>
-  </div>
-</header>
+      <img src="events/bpf-1.jpg" width="2000" height="1501" alt="Founders in a Momentum Mill room in London, under a screen reading Build. Pitch. Fund.">
+    </section>
 
-<div class="strip">
-  <div class="wrap">
-    <div class="stat"><span class="n">200+</span><span class="l">GTM experiments the tool is trained on</span></div>
-    <div class="stat"><span class="n">1 to 4</span><span class="l">weeks per experiment</span></div>
-    <div class="stat"><span class="n">1</span><span class="l">winning channel gets the budget</span></div>
-  </div>
-</div>
-
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="wrap">
-    <div class="how-grid">
-      <div class="head">
-        <span class="kicker">How it works</span>
-        <h2 class="poster">MVP to a working GTM</h2>
+    <section class="sprint" id="sprint" aria-labelledby="sprint-title">
+      <div class="sprint__head">
+        <h2 id="sprint-title">GTM Sprint</h2>
+        <a href="https://gtmsprint.uk/">gtmsprint.uk</a>
       </div>
-      <div class="how-fig">
-    <svg class="loop" viewBox="-120 -30 760 580" role="img" aria-label="The loop: MVP is ready, design the experiment, set ICP approach and goals, run it, collect the data, learn and iterate">
-      <circle cx="260" cy="260" r="190" fill="none" stroke="#0F1B2D" stroke-opacity=".22" stroke-width="2"/>
-      <polygon points="-7,-6 7,0 -7,6" fill="#0F1B2D" transform="translate(355.0 95.5) rotate(30)"/>
-      <polygon points="-7,-6 7,0 -7,6" fill="#0F1B2D" transform="translate(450.0 260.0) rotate(90)"/>
-      <polygon points="-7,-6 7,0 -7,6" fill="#0F1B2D" transform="translate(355.0 424.5) rotate(150)"/>
-      <polygon points="-7,-6 7,0 -7,6" fill="#0F1B2D" transform="translate(165.0 424.5) rotate(210)"/>
-      <polygon points="-7,-6 7,0 -7,6" fill="#0F1B2D" transform="translate(70.0 260.0) rotate(270)"/>
-      <polygon points="-7,-6 7,0 -7,6" fill="#0F1B2D" transform="translate(165.0 95.5) rotate(330)"/>
-      <path d="M 157.8 201.0 A 118 118 0 1 1 362.2 201.0" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-dasharray="6 7" stroke-opacity=".55"/>
-      <polygon points="-7,-6 7,0 -7,6" fill="#0F1B2D" fill-opacity=".7" transform="translate(362.2 201.0) rotate(60)"/>
-      <circle cx="260.0" cy="70.0" r="24" fill="#0F1B2D"/>
-      <text x="260.0" y="78.0" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#F6F1E4">01</text>
-      <text x="260.0" y="16.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="#0F1B2D">MVP is ready</text>
-      <circle cx="424.5" cy="165.0" r="24" fill="#0F1B2D"/>
-      <text x="424.5" y="173.0" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#F6F1E4">02</text>
-      <text x="466.1" y="146.0" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="#0F1B2D">Design the experiment</text>
-      <text x="466.1" y="170.0" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="700" fill="#8E2A1F">Use our tool trained on</text>
-      <text x="466.1" y="190.0" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="700" fill="#8E2A1F">200+ GTM experiments</text>
-      <circle cx="424.5" cy="355.0" r="24" fill="#0F1B2D"/>
-      <text x="424.5" y="363.0" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#F6F1E4">03</text>
-      <text x="466.1" y="384.0" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="#0F1B2D">ICP, approach, goals</text>
-      <circle cx="260.0" cy="450.0" r="24" fill="#0F1B2D"/>
-      <text x="260.0" y="458.0" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#F6F1E4">04</text>
-      <text x="260.0" y="512.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="#0F1B2D">Run it</text>
-      <circle cx="95.5" cy="355.0" r="24" fill="#0F1B2D"/>
-      <text x="95.5" y="363.0" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#F6F1E4">05</text>
-      <text x="53.9" y="384.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="#0F1B2D">Collect the data</text>
-      <circle cx="95.5" cy="165.0" r="24" fill="#0F1B2D"/>
-      <text x="95.5" y="173.0" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#F6F1E4">06</text>
-      <text x="53.9" y="146.0" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="#0F1B2D">Learn and iterate</text>
-      <text x="260" y="254" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="34" fill="#0F1B2D">1 TO 4 WEEKS</text>
-      <text x="260" y="282" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="#0F1B2D" fill-opacity=".62" letter-spacing="1.5">PER LOOP, THEN AGAIN</text>
-    </svg>
+      <p class="lede">30 startups. 45 experiments. £150k pipeline.</p>
+
+      <figure class="recap">
+        <video
+          id="recap"
+          controls
+          playsinline
+          preload="metadata"
+          poster="GTMSprint/videos/gtm-sprint-recap-poster.jpg"
+          width="1920"
+          height="1080"
+          aria-label="GTM Sprint recap, with sound"
+        >
+          <source src="GTMSprint/videos/gtm-sprint-recap.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <div class="quotes">
+        <blockquote class="quote">
+          <p class="words">Through GTM Sprint we opened a deal with a home care agency with 5 sites and £2M in revenue, and they're ready to pre-purchase at £20K per site. That's £100K of pipeline in one week.</p>
+          <p class="who"><a href="https://www.linkedin.com/in/min-thant-kyaw-3075901b7/" target="_blank" rel="noopener noreferrer">Min Thant Kyaw</a>, Co-founder at LuminoCare</p>
+        </blockquote>
+        <blockquote class="quote">
+          <p class="words">I've talked to 300+ founders, and in early-stage investing you never know whether a founder can do the hardest job: selling. At GTM Sprint I watched teams do outreach, get creative when their first approach didn't work, and turn conversations into contracts in one week. This is a game changer for early-stage investing.</p>
+          <p class="who"><a href="https://www.linkedin.com/in/leonardozussner/" target="_blank" rel="noopener noreferrer">Leonardo Zussner</a>, Scout at EWOR</p>
+        </blockquote>
+        <blockquote class="quote">
+          <p class="words">As a sponsor, GTM Sprint delivered real value for Needle. More than 20 founders used our product during the week, and around 10 of them landed meetings with their ICP. It's rare to see a programme where founders utilized tools so well and so fast.</p>
+          <p class="who"><a href="https://www.linkedin.com/in/oeken" target="_blank" rel="noopener noreferrer">Onur Eken</a>, Founder at Needle</p>
+        </blockquote>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- THE EXPERIMENT -->
-<section id="experiment">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">What is an experiment</span>
-      <h2 class="poster">Make a clear hypothesis</h2>
-    </div>
+    <section class="events" id="events" aria-labelledby="events-title">
+      <h2 id="events-title">Events</h2>
 
-    <div class="hb-grid">
-      <div class="hb-card r1">
-        <div class="stamp kill">Killed</div>
-        <div class="hb-head"><span class="hb-path">Cold email</span><span class="hb-num">400 sends &middot; 2 weeks</span></div>
-        <p class="hb-hyp">We believe <b>CFOs at software companies with 500+ engineers</b> will <b>book a demo from cold email</b>. Right if <b>6+ meetings per 400 sends</b>.</p>
-        <div class="hops">
-          <div class="hopdot done"></div><div class="hopseg"></div>
-          <div class="hopdot dead"></div><div class="hopseg off"></div>
-          <div class="hopdot"></div><div class="hopseg off"></div>
-          <div class="hopdot"></div><div class="hopseg off"></div>
-          <div class="hopdot"></div>
-        </div>
-        <div class="hoplabels"><span>Reach</span><span>Engage</span><span>Meet</span><span>Advance</span><span>Commit</span></div>
-        <div class="hb-note"><span class="red">Opened, almost nobody replied.</span> CFOs don't buy from strangers' emails. Killed, budget saved.</div>
+      <figure class="shot">
+        <img src="events/bpf-1.jpg" width="2000" height="1501" alt="Founders crowded in a room at Build. Pitch. Fund. 1, under a screen reading Build. Pitch. Fund.">
+        <figcaption>Build. Pitch. Fund. 1</figcaption>
+      </figure>
+
+      <div class="shot-row">
+        <figure class="shot">
+          <img src="events/bpf-2.jpg" width="1280" height="960" alt="Four speakers on stage at Build. Pitch. Fund. 2, seated in front of a screen reading Build. Pitch. Fund.">
+          <figcaption>Build. Pitch. Fund. 2</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="events/battle.webp" width="800" height="800" alt="Battle of the Accelerators poster for 3 September, with Y Combinator, Entrepreneurs First, a16z Speedrun, and Techstars.">
+          <figcaption>Battle of the Accelerators</figcaption>
+        </figure>
       </div>
 
-      <div class="hb-card win">
-        <div class="stamp pour">Pour &uarr;</div>
-        <div class="hb-head"><span class="hb-path">Organizing events</span><span class="hb-num">150 invites &middot; 1 dinner &middot; 3 weeks</span></div>
-        <p class="hb-hyp">We believe <b>the same CFOs</b> will <b>show up to a peer dinner</b>. Right if <b>5+ follow-up meetings</b>.</p>
-        <div class="hops">
-          <div class="hopdot done"></div><div class="hopseg on"></div>
-          <div class="hopdot done"></div><div class="hopseg on"></div>
-          <div class="hopdot done"></div><div class="hopseg on"></div>
-          <div class="hopdot done"></div><div class="hopseg on"></div>
-          <div class="hopdot done"></div>
-        </div>
-        <div class="hoplabels"><span>Reach</span><span>Engage</span><span>Meet</span><span>Advance</span><span>Commit</span></div>
-        <div class="hb-note"><b>19 showed, 9 meetings, 2 pilots.</b> Everything pours here now.</div>
-      </div>
-    </div>
-    <div class="hb-foot"><span class="hb-count">A made up b2b startup, so you can see the mechanics.</span></div>
-  </div>
-</section>
+      <ul class="names">
+        <li class="is-label">Partners</li>
+        <li>Hacker Squad</li>
+        <li>Launch Club Capital</li>
+        <li>Pressmaster</li>
+        <li>Encode Club</li>
+        <li>Frontier Tower</li>
+      </ul>
+    </section>
 
-<!-- EVENTS -->
-<section id="events">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">Events</span>
-      <h2 class="poster">Best way to connect</h2>
-    </div>
-
-    <div class="ev-grid">
-      <a class="ev" href="https://luma.com/5gpkjet9?utm_source=momentummill" target="_blank" rel="noopener noreferrer">
-        <div class="ev-media">
-          <span class="ev-big">Build.<br>Pitch.<br>Fund.</span>
-          <img src="events/bpf-1.jpg" alt="Build. Pitch. Fund. 1" onerror="this.remove()">
-        </div>
-        <div class="ev-cap"><h3>Build. Pitch. Fund. 1</h3><span class="ev-tag">Past</span></div>
-      </a>
-
-      <!-- BPF_2: same Luma link as 1 until the second one is set -->
-      <a class="ev" href="https://luma.com/5gpkjet9?utm_source=momentummill" target="_blank" rel="noopener noreferrer">
-        <div class="ev-media">
-          <span class="ev-big">Build.<br>Pitch.<br>Fund. 2</span>
-          <img src="events/bpf-2.jpg" alt="Build. Pitch. Fund. 2" onerror="this.remove()">
-        </div>
-        <div class="ev-cap"><h3>Build. Pitch. Fund. 2</h3><span class="ev-tag">Past</span></div>
-      </a>
-
-      <a class="ev" href="https://luma.com/km76s0sj?utm_source=momentummill" target="_blank" rel="noopener noreferrer">
-        <div class="ev-media">
-          <span class="ev-big">Battle of the<br>Accelerators</span>
-          <img src="events/battle.webp" alt="Battle of the Accelerators" onerror="this.remove()">
-        </div>
-        <div class="ev-cap"><h3>Battle of the Accelerators</h3><span class="ev-tag">Upcoming</span></div>
-      </a>
-    </div>
-
-    <div class="ev-next">
-      <span class="ev-next-lbl">Don't miss the next one</span>
-      <a class="btn" href="https://luma.com/user/usr-B4kksNRWGtSL4Fv" target="_blank" rel="noopener noreferrer">RSVP to our Luma calendar <span class="arr">&rarr;</span></a>
-    </div>
-
-    <div class="partners">
-      <span class="kicker">Partners</span>
-      <div class="logo-row" aria-label="Partner logos">
-        <span class="logo hacker">HACKER//SQUAD</span>
-        <span class="logo lcc">
-          <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 0L12.5 14H10L8 8L6 14H3.5L8 0Z" fill="#0F1B2D"/></svg>
-          Launch Club Capital
-        </span>
-        <span class="logo press"><span class="pbadge">P</span> Pressmaster</span>
-        <span class="logo encode">
-          <span class="enc">encode</span>
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="club">Club</span>
-        </span>
-        <span class="logo ft">frontiertower</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GTM SPRINT -->
-<section id="sprint">
-  <div class="wrap sprint-grid">
-    <div class="sprint-copy">
-      <span class="kicker">In development</span>
-      <h2 class="poster">GTM Sprint</h2>
-      <p>For up to <strong>50 post-MVP founders</strong> in London, IRL. Enough with building. Start finally selling.</p>
-      <div class="sprint-cta">
-        <a class="btn light" href="register.html">Register your interest <span class="arr">&rarr;</span></a>
-      </div>
-    </div>
-    <div class="sprint-fig">
-      <img src="img/gtm-sprint.webp" alt="GTM Sprint: cohort in, the program, the tool, the credits, the ecosystem, cohort out">
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">Who's behind it</span>
-      <h2 class="poster">About Kateryna</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-copy">
-        <p><strong>Kateryna Golushko.</strong> VC and early-stage GTM background. Worked with over 50 startups on fundraising, bd and partnerships, across Ultra.vc, Amazon, Launch Club Capital and a Corporate fund of RBC Group.</p>
-        <p>Startups need a dedicated operator who has seen what clicks with different user groups, be it enterprises or investors. That is me.</p>
-        <a href="https://katerynagolushko.com" target="_blank" rel="noopener noreferrer" class="link-arrow">More about me <span class="arr">&rarr;</span></a>
-      </div>
-      <div class="about-mark">
-        <div class="photo-frame">
-          <span class="orbit-dot" aria-hidden="true"></span>
-          <span class="orbit-ring" aria-hidden="true"></span>
-          <div class="photo-clip"><img src="kateryna.jpg" alt="Kateryna Golushko"></div>
+    <section class="founder" id="founder" aria-labelledby="founder-title">
+      <div class="founder__grid">
+        <img src="kateryna.jpg" width="720" height="720" alt="Kateryna Golushko">
+        <div>
+          <h2 id="founder-title">Kateryna Golushko</h2>
+          <p>VC and early-stage GTM operator. She has worked with startups on fundraising, business development, and partnerships at Ultra.vc, Amazon, Launch Club Capital, and RBC Group.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap inner">
-    <h2 class="poster">Let's talk</h2>
-    <a class="btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0a6Vjh3h2CJIhrpi1s6qVCCzSIaTgQA3lZuu_OhwYsP-VyivrVzoLmOvxxVpErXM3D3mwIiYsA" target="_blank" rel="noopener noreferrer">Book a call <span class="arr">&rarr;</span></a>
-  </div>
-</section>
+  <footer class="foot" id="contact">
+    <nav aria-label="Contact">
+      <a href="mailto:kateryna@momentummill.com">kateryna@momentummill.com</a>
+      <a href="https://gtmsprint.uk/">gtmsprint.uk</a>
+      <a href="https://katerynagolushko.com">katerynagolushko.com</a>
+    </nav>
+  </footer>
 
-<!-- HANGBY -->
-<section id="hangby">
-  <div class="wrap hb-tease">
-    <div class="hb-left">
-      <h2>The <em>startup</em> social network for <em>IRL</em></h2>
-      <p>Not public yet.</p>
-    </div>
-    <div class="hb-right">
-      <img class="hb-map" src="assets/hangby-map.webp" width="1000" height="927" alt="hangby.me map of people nearby in London" loading="lazy">
-      <a href="https://hangby.me" target="_blank" rel="noopener noreferrer" class="btn hb-btn">hangby.me <span class="arr">&rarr;</span></a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="fm">Momentum Mill</div>
-    <p class="tag">Where momentum is made.</p>
-    <p class="meta">&copy; <span id="year"></span> Momentum Mill &middot; <a href="mailto:kateryna@momentummill.com">kateryna@momentummill.com</a> &middot; <a href="https://katerynagolushko.com" target="_blank" rel="noopener noreferrer">katerynagolushko.com</a> &middot; <a href="https://hangby.me" target="_blank" rel="noopener noreferrer">hangby.me</a></p>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, {passive:true});
-  const darkBand = document.getElementById('sprint');
-  const navDark = () => {
-    const r = darkBand.getBoundingClientRect();
-    nav.classList.toggle('on-dark', r.top <= 66 && r.bottom >= 0);
-  };
-  navDark();
-  window.addEventListener('scroll', navDark, {passive:true});
-  const navToggle = document.getElementById('navToggle');
-  const navMenu = document.getElementById('navMenu');
-  const setMenu = (open) => {
-    nav.classList.toggle('open', open);
-    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-  navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  navMenu.querySelectorAll('a').forEach(el => el.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-  window.addEventListener('resize', () => { if (window.innerWidth > 860) setMenu(false); });
-</script>
 </body>
 </html>

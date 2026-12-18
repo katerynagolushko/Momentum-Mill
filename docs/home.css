@@ -1,0 +1,491 @@
+/* Momentum Mill homepage. Satoshi (Fontshare) with Inter as the local fallback. */
+
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/anton-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/inter-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/inter-700.woff2") format("woff2");
+}
+
+:root {
+  --bg: #f6f1e4;
+  --fg: #0f1b2d;
+  --quiet: #3c4a60;
+  --line: rgba(15, 27, 45, 0.16);
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Anton", Impact, sans-serif;
+  --gutter: clamp(1.15rem, 4vw, 3.25rem);
+  --nav: 3.6rem;
+  --measure: 38rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+.btn {
+  font-family: inherit;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: 0.6rem;
+  z-index: 30;
+  transform: translateY(-160%);
+  background: #fff;
+  color: #000;
+  padding: 0.6rem 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.nav {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--nav);
+  padding: 0 var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--fg);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 2vw, 1.6rem);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav__links a {
+  color: var(--fg);
+  text-decoration: none;
+  padding: 0.7rem 0;
+}
+
+.nav__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+
+.open {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+  padding: calc(var(--nav) + clamp(2.75rem, 9vh, 6rem)) var(--gutter) clamp(2rem, 5vh, 3.5rem);
+}
+
+.open h1 {
+  margin: 0;
+  max-width: 8em;
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  line-height: 0.9;
+}
+
+.open .btn {
+  margin-top: 1.75rem;
+}
+
+.open img {
+  width: 100%;
+  height: min(62vh, 560px);
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.05rem;
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1b2b45;
+  border-color: #1b2b45;
+}
+
+.link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.sprint,
+.events,
+.founder {
+  padding: clamp(4.25rem, 8vw, 6.5rem) var(--gutter);
+}
+
+.sprint {
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
+}
+
+.founder {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.events,
+.founder {
+  border-top: 1px solid var(--line);
+}
+
+.sprint__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.sprint h2,
+.events h2,
+.founder h2 {
+  margin: 0;
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  line-height: 1.02;
+}
+
+.sprint__head a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.sprint__head a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.lede {
+  max-width: var(--measure);
+  margin: 1rem 0 0;
+  font-size: clamp(1.12rem, 1.6vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.recap {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+}
+
+.recap video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+}
+
+.quotes {
+  max-width: 44rem;
+  margin: clamp(2.75rem, 6vw, 4.5rem) 0 0;
+  padding: 0;
+}
+
+.quote {
+  margin: 0;
+  padding: clamp(1.45rem, 3vw, 2.1rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.quote p {
+  margin: 0;
+}
+
+.quote .words {
+  font-size: clamp(1.18rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.4;
+}
+
+.who {
+  margin-top: 0.9rem;
+  color: var(--quiet);
+  font-size: 0.98rem;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.who a {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.shot {
+  margin: clamp(1.6rem, 3vw, 2.25rem) 0 0;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+}
+
+.shot figcaption {
+  margin-top: 0.7rem;
+  color: var(--quiet);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.shot-row {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+.shot-row .shot {
+  margin-top: 0;
+}
+
+/* The stage photo is mostly empty floor. Crop it to the people
+   so its height matches the square poster beside it. */
+.shot-row .shot:first-child img {
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 1.35rem;
+  margin: clamp(2.5rem, 5vw, 3.75rem) 0 0;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--quiet);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.names .is-label {
+  color: var(--fg);
+}
+
+.founder__grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) minmax(0, 36rem);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.founder img {
+  width: 100%;
+  height: auto;
+}
+
+.founder h2 {
+  margin-bottom: 0.9rem;
+}
+
+.founder p {
+  max-width: 36rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 1.35rem var(--gutter) 2.25rem;
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.6rem;
+  font-size: 0.98rem;
+}
+
+.foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.foot a:hover {
+  text-decoration-thickness: 2px;
+}
+
+#sprint,
+#events,
+#contact,
+#recap {
+  scroll-margin-top: calc(var(--nav) + 0.75rem);
+}
+
+@media (max-width: 800px) {
+  .open {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .open img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 720px) {
+  .shot-row,
+  .founder__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .founder img {
+    width: min(16.5rem, 78%);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 0.98rem;
+  }
+
+  .nav__links {
+    gap: 0.8rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .link,
+  .nav__links a {
+    transition: none;
+  }
+}
