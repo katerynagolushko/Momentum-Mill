@@ -1,11 +1,11 @@
 /* Momentum Mill homepage. Satoshi (Fontshare) with Inter as the local fallback. */
 
 @font-face {
-  font-family: "Hanken Grotesk";
+  font-family: "Anton";
   font-style: normal;
-  font-weight: 800;
+  font-weight: 400;
   font-display: swap;
-  src: url("fonts/hanken-800.woff2") format("woff2");
+  src: url("fonts/anton-400.woff2") format("woff2");
 }
 
 @font-face {
@@ -33,12 +33,12 @@
 }
 
 :root {
-  --bg: #fff;
-  --fg: #161616;
-  --quiet: #3f3f3f;
-  --line: rgba(22, 22, 22, 0.14);
+  --bg: #f6f1e4;
+  --fg: #0f1b2d;
+  --quiet: #3c4a60;
+  --line: rgba(15, 27, 45, 0.16);
   --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --display: "Hanken Grotesk", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Anton", Impact, sans-serif;
   --gutter: clamp(1.15rem, 4vw, 3.25rem);
   --nav: 3.6rem;
   --measure: 38rem;
@@ -88,8 +88,10 @@ h1,
 h2 {
   text-wrap: balance;
   font-family: var(--display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 0.92;
 }
 
 p {
@@ -97,12 +99,12 @@ p {
 }
 
 ::selection {
-  background: #161616;
-  color: #fff;
+  background: var(--fg);
+  color: var(--bg);
 }
 
 :focus-visible {
-  outline: 2px solid #161616;
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
 
@@ -135,7 +137,7 @@ p {
   gap: 1rem;
   height: var(--nav);
   padding: 0 var(--gutter);
-  background: #fff;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -179,9 +181,9 @@ p {
 
 .open h1 {
   margin: 0;
-  max-width: 9em;
-  font-size: clamp(2.7rem, 5.2vw, 4.6rem);
-  line-height: 0.96;
+  max-width: 8em;
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  line-height: 0.9;
 }
 
 .open .btn {
@@ -202,8 +204,9 @@ p {
   min-height: 2.85rem;
   padding: 0.7rem 1.05rem;
   background: var(--fg);
-  color: #fff;
+  color: var(--bg);
   border: 1px solid var(--fg);
+  border-radius: 999px;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -213,8 +216,8 @@ p {
 }
 
 .btn:hover {
-  background: #fff;
-  color: var(--fg);
+  background: #1b2b45;
+  border-color: #1b2b45;
 }
 
 .link {
