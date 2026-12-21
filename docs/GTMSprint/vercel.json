@@ -24,6 +24,21 @@
       "source": "/portfolio",
       "destination": "/portfolio/",
       "permanent": true
+    },
+    {
+      "source": "/video/",
+      "destination": "/video",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/video",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/video/",
+      "destination": "/index.html"
     }
   ]
 }

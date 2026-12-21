@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
     <link rel="preload" as="image" href="/videos/hero-v4-16x9.jpg" />
     <script>
       (function (c, l, a, r, i, t, y) {
@@ -37,7 +37,7 @@
       <a class="brand" href="#top">gs</a>
       <nav class="nav__links" aria-label="Site">
         <a href="/portfolio/">Portfolio</a>
-        <a href="./mentors/">Mentors</a>
+        <a href="/mentors/">Mentors</a>
         <a href="mailto:kateryna@momentummill.com?subject=Next%20GTM%20Sprint%20cohort">Join</a>
       </nav>
     </header>
@@ -331,6 +331,24 @@
         <a class="btn" href="mailto:kateryna@momentummill.com">Get in touch</a>
       </section>
     </main>
+    <dialog class="share" id="share-dialog" aria-labelledby="share-title">
+      <h2 class="share__title" id="share-title">GTM Sprint recap</h2>
+      <button type="button" class="share__x" data-share-close aria-label="Close video">×</button>
+      <div class="share__frame">
+        <video
+          class="share__video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="/videos/gtm-sprint-recap-poster.jpg"
+          width="1920"
+          height="1080"
+          src="/videos/gtm-sprint-recap.mp4"
+          aria-label="GTM Sprint recap: sales competition for founders in London"
+        ></video>
+        <button type="button" class="share__sound" data-share-unmute hidden>Tap for sound</button>
+      </div>
+    </dialog>
     <dialog class="lightbox" id="reel-dialog" aria-label="The week, with sound">
       <button type="button" class="lightbox__x" data-reel-close aria-label="Close">×</button>
       <video class="lightbox__video" controls muted playsinline preload="none" poster="/videos/recap.jpg" src="/videos/recap.mp4"></video>
@@ -339,7 +357,7 @@
       <button type="button" class="lightbox__x" data-clip-close aria-label="Close">×</button>
       <video class="lightbox__video" controls muted playsinline preload="none"></video>
     </dialog>
-    <script src="./testimonials.js"></script>
-    <script src="./site.js"></script>
+    <script src="/testimonials.js"></script>
+    <script src="/site.js"></script>
   </body>
 </html>
