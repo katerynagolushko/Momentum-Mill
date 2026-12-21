@@ -74,6 +74,144 @@
 })();
 
 (function () {
+  var dialog = document.getElementById("share-dialog");
+  if (!dialog) return;
+
+  var video = dialog.querySelector("video");
+  var closer = dialog.querySelector("[data-share-close]");
+  var unmute = dialog.querySelector("[data-share-unmute]");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var closing = false;
+
+  function pathName() {
+    return (location.pathname || "/").replace(/\/+$/, "") || "/";
+  }
+
+  function wantsShare() {
+    if (pathName() === "/video") return true;
+    if (new URLSearchParams(location.search).has("video")) return true;
+    return location.hash === "#video";
+  }
+
+  function cleanUrl() {
+    if (location.pathname === "/" && !location.search && !location.hash) return;
+    history.replaceState(null, "", "/");
+  }
+
+  function setUnmute(show) {
+    if (!unmute) return;
+    unmute.hidden = !show;
+  }
+
+  function resetVideo() {
+    if (!video) return;
+    video.pause();
+    try {
+      video.currentTime = 0;
+    } catch (err) {}
+    video.muted = false;
+    setUnmute(false);
+  }
+
+  function playWithSound() {
+    if (!video) return Promise.reject();
+    video.muted = false;
+    var play = video.play();
+    if (play && typeof play.then === "function") return play;
+    return Promise.resolve();
+  }
+
+  function playMuted() {
+    if (!video) return Promise.reject();
+    video.muted = true;
+    var play = video.play();
+    if (play && typeof play.then === "function") return play;
+    return Promise.resolve();
+  }
+
+  function startPlayback() {
+    if (!video) return;
+    if (reduce) {
+      setUnmute(false);
+      return;
+    }
+    playWithSound()
+      .then(function () {
+        setUnmute(false);
+      })
+      .catch(function () {
+        playMuted()
+          .then(function () {
+            setUnmute(true);
+          })
+          .catch(function () {
+            setUnmute(true);
+          });
+      });
+  }
+
+  function openShare() {
+    if (dialog.open) return;
+    window.scrollTo(0, 0);
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    startPlayback();
+    if (closer) closer.focus();
+  }
+
+  function shut() {
+    if (closing) return;
+    closing = true;
+    resetVideo();
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    else dialog.removeAttribute("open");
+    cleanUrl();
+    closing = false;
+  }
+
+  if (closer) closer.addEventListener("click", shut);
+
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) shut();
+  });
+
+  dialog.addEventListener("cancel", function (event) {
+    event.preventDefault();
+    shut();
+  });
+
+  dialog.addEventListener("close", function () {
+    resetVideo();
+    cleanUrl();
+  });
+
+  if (unmute) {
+    unmute.addEventListener("click", function () {
+      playWithSound()
+        .then(function () {
+          setUnmute(false);
+        })
+        .catch(function () {});
+    });
+  }
+
+  if (video) {
+    video.addEventListener("volumechange", function () {
+      if (!video.muted && video.volume > 0) setUnmute(false);
+    });
+    video.addEventListener("play", function () {
+      if (!video.muted) setUnmute(false);
+    });
+  }
+
+  window.addEventListener("hashchange", function () {
+    if (location.hash === "#video" && !dialog.open) openShare();
+  });
+
+  if (wantsShare()) openShare();
+})();
+
+(function () {
   var dialog = document.querySelector(".drawer");
   if (!dialog) return;
   var slot = dialog.querySelector(".drawer__body");

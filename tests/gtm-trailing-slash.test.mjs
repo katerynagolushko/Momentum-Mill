@@ -62,6 +62,10 @@ test("every directory page redirects to its trailing-slash URL", () => {
   }
 
   for (const rule of config.redirects) {
+    if (rule.source === "/video/") {
+      assert.equal(rule.destination, "/video");
+      continue;
+    }
     assert.equal(rule.source.endsWith("/"), false);
     assert.equal(rule.destination, `${rule.source}/`);
     assert.equal(rule.source.includes("."), false);
@@ -91,8 +95,8 @@ test("relative assets exist when the page URL has a trailing slash", () => {
 test("the home page and query strings keep resolving assets at the site root", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const refs = localRefs(path.join(root, "index.html"));
-  assert.match(html, /href="\.\/mentors\/"/);
-  for (const base of [`${site}/`, `${site}/?x=1`]) {
+  assert.match(html, /href="\/mentors\/"/);
+  for (const base of [`${site}/`, `${site}/?x=1`, `${site}/video`, `${site}/?video`, `${site}/#video`]) {
     for (const ref of refs) {
       const resolved = new URL(ref, base);
       assert.equal(resolved.origin, site);
@@ -100,4 +104,15 @@ test("the home page and query strings keep resolving assets at the site root", (
       assert.equal(fs.existsSync(filePath), true, `${base} + ${ref} -> missing ${filePath}`);
     }
   }
+});
+
+test("the shareable /video URL rewrites to the homepage", () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+  assert.ok(Array.isArray(config.rewrites));
+  const rewrite = config.rewrites.find((item) => item.source === "/video");
+  assert.ok(rewrite, "missing rewrite for /video");
+  assert.equal(rewrite.destination, "/index.html");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /id="share-dialog"/);
+  assert.match(html, /src="\/videos\/gtm-sprint-recap\.mp4"/);
 });
