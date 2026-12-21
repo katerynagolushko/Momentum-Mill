@@ -151,6 +151,7 @@
   }
 
   function openShare() {
+    if (dialog.open) return;
     window.scrollTo(0, 0);
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
@@ -202,6 +203,10 @@
       if (!video.muted) setUnmute(false);
     });
   }
+
+  window.addEventListener("hashchange", function () {
+    if (location.hash === "#video" && !dialog.open) openShare();
+  });
 
   if (wantsShare()) openShare();
 })();
